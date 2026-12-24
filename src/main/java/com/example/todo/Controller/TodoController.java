@@ -11,6 +11,9 @@ import jakarta.validation.Valid;
 
 import java.util.List;
 
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 
 import org.springframework.http.ResponseEntity;
@@ -59,6 +62,10 @@ public class TodoController {
         todoService.deleteTodo(id);
         return ResponseEntity.noContent().build();
     }
-    
+    @GetMapping("/page")
+    public ResponseEntity<?> pagination(@PageableDefault(
+            page=0,size = 10,sort="id",direction=Sort.Direction.ASC) Pageable pageable){
+        return ResponseEntity.ok(todoService.pagination(pageable));
+    }
 
 }

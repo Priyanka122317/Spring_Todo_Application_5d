@@ -2,6 +2,9 @@ package com.example.todo.Service;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import com.example.todo.Model.TodoModel;
 import com.example.todo.dto.TodoRequest;
 
@@ -16,6 +19,8 @@ public interface TodoService {
     TodoModel updateTodo(Long id, TodoRequest request);
     // delete
     void deleteTodo(Long id);
+
+    Page<TodoModel> pagination(Pageable pageable);
 
 
 
