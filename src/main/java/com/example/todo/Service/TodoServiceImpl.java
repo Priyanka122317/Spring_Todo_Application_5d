@@ -2,6 +2,7 @@ package com.example.todo.Service;
 
 import java.util.List;
 
+import org.springframework.cache.annotation.CacheEvict;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -48,6 +49,10 @@ public class TodoServiceImpl implements TodoService {
         todo.setCompleted(request.completed() != null && request.completed());
         return todoRepository.save(todo);
     }
+
+    @CacheEvict(
+        cacheNames = "deleteTodobyId", 
+        key = "#p0")
 
     @Override
     public void deleteTodo(Long id) {
